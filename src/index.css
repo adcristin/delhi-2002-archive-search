@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-ledger-ink text-ledger-paper font-body antialiased;
+  }
+  ::selection {
+    @apply bg-ledger-stamp/40 text-ledger-paper;
+  }
+  :focus-visible {
+    outline: 2px solid #B08D57;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Perforated "ledger card" edge — the signature visual element */
+  .ledger-card {
+    position: relative;
+    background: #1C1E24;
+    border: 1px solid #2A2D35;
+  }
+  .ledger-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-image: radial-gradient(circle, #14151A 2px, transparent 2.5px);
+    background-size: 3px 10px;
+    background-repeat: repeat-y;
+  }
+
+  mark.hit {
+    background: transparent;
+    color: #C1543C;
+    font-weight: 600;
+  }
+
+  .input {
+    @apply bg-ledger-ink border border-ledger-line rounded-sm px-3 py-2 text-sm text-ledger-paper placeholder:text-ledger-faint/70 focus:border-ledger-brass transition-colors outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
